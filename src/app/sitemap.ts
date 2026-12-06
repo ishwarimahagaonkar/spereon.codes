@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { blogPosts, products, services } from "@/lib/data";
+import { blogPosts, divisions, products } from "@/lib/data";
 
 const base = "https://spereon.codes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     "",
-    // "/services",
+    "/services",
     "/products",
     "/about",
     "/blog",
@@ -20,11 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" ? 1 : 0.8,
   }));
 
-  const servicePages = services.map((s) => ({
-    url: `${base}/services/${s.slug}`,
+  const divisionPages = divisions.map((d) => ({
+    url: `${base}/services/${d.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.7,
+    priority: 0.9,
   }));
 
   const productPages = products.map((p) => ({
@@ -41,6 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...servicePages, ...productPages, ...blogPages];
+  return [...staticPages, ...divisionPages, ...productPages, ...blogPages];
 }
 

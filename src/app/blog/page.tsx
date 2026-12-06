@@ -9,7 +9,7 @@ import { Cta } from "@/components/sections/cta";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Insights on SaaS, custom software, HRMS, ERP, and AI from the Spereon.codes team.",
+    "Insights on SaaS, business software, HRMS, ERP, and AI from the Spereon.codes team.",
 };
 
 const gradients = [
@@ -24,7 +24,7 @@ export default function BlogPage() {
       <PageHero
         eyebrow="Blog"
         title="Insights & engineering notes"
-        subtitle="Practical thinking on SaaS, custom software, HRMS, ERP, and AI — from the team that builds them."
+        subtitle="Practical thinking on SaaS, business software, HRMS, ERP, and AI — from the team behind our products."
       />
       <section className="pb-20">
         <div className="container-site">

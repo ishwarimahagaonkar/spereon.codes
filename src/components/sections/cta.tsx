@@ -2,7 +2,21 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 
-export function Cta() {
+type CtaProps = {
+  title?: string;
+  highlight?: string;
+  description?: string;
+  buttonLabel?: string;
+  href?: string;
+};
+
+export function Cta({
+  title = "Ready to",
+  highlight = "Transform Your Business?",
+  description = "Join businesses using Spereon's cloud solutions to automate everyday operations, reduce manual work, and improve productivity.",
+  buttonLabel = "Talk to sales",
+  href = "/contact",
+}: CtaProps = {}) {
   return (
     <section className="pb-20 py-24 sm:pb-28">
       <div className="container-site">
@@ -21,15 +35,15 @@ export function Cta() {
             </div>
             <div className="relative">
               <h2 className="font-display mx-auto max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-5xl">
-                Ready to{" "}
-                <span className="heading-gradient">Transform Your Business?</span>
+                {title}{" "}
+                <span className="heading-gradient">{highlight}</span>
               </h2>
               <p className="mx-auto mt-5 max-w-xl text-base text-slate-400 sm:text-lg">
-                Join businesses using Spereon's cloud solutions to automate everyday operations, reduce manual work, and improve productivity.
+                {description}
               </p>
               <div className="mt-9">
-                <Link href="/contact" className="btn-primary text-base">
-                  Talk to sales
+                <Link href={href} className="btn-primary text-base">
+                  {buttonLabel}
                   <ArrowRight size={18} />
                 </Link>
               </div>

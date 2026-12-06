@@ -10,7 +10,7 @@ import { Cta } from "@/components/sections/cta";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Spereon.codes is a software company building SaaS products, custom applications, and AI-powered solutions for businesses of all sizes.",
+    "Spereon.codes is a software company building its own software products and offering digital marketing and market research for businesses of all sizes.",
 };
 
 export default function AboutPage() {

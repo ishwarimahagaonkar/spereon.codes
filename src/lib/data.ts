@@ -1,282 +1,3 @@
-export type Service = {
-  slug: string;
-  icon: string;
-  title: string;
-  short: string;
-  long: string;
-  features: string[];
-  outcomes: string[];
-};
-
-// Full service catalog. Only the slugs listed in ACTIVE_SERVICES are shown on
-// the site — re-add slugs here when those offerings launch.
-const allServices: Service[] = [
-  {
-    slug: "saas-product-development",
-    icon: "Rocket",
-    title: "SaaS Product Development",
-    short:
-      "End-to-end SaaS platforms — from idea validation to a multi-tenant product your customers love.",
-    long: "We take SaaS products from concept to launch and beyond. Our team designs multi-tenant architectures, subscription billing, role-based access, analytics, and everything else a modern SaaS business needs — built to scale from your first user to your millionth.",
-    features: [
-      "Multi-tenant architecture",
-      "Subscription & billing integration",
-      "Role-based access control",
-      "Usage analytics & dashboards",
-      "Onboarding flows",
-      "Scalable cloud infrastructure",
-    ],
-    outcomes: [
-      "Faster time-to-market",
-      "Lower infrastructure costs",
-      "A product that scales with demand",
-    ],
-  },
-  {
-    slug: "custom-software-development",
-    icon: "Code2",
-    title: "Custom Software Development",
-    short:
-      "Tailor-made software that fits your business processes — not the other way around.",
-    long: "Off-the-shelf tools force you to change how you work. We build software around your exact workflows, integrating with the systems you already use, so your team works faster with fewer errors.",
-    features: [
-      "Requirements discovery workshops",
-      "Custom workflow automation",
-      "Legacy system modernization",
-      "Third-party integrations",
-      "Secure data handling",
-      "Documentation & training",
-    ],
-    outcomes: [
-      "Software that mirrors your process",
-      "Reduced manual work",
-      "Full ownership of your product",
-    ],
-  },
-  {
-    slug: "web-development",
-    icon: "Globe",
-    title: "Web Development",
-    short:
-      "Fast, modern, SEO-friendly web applications built with React and Next.js.",
-    long: "From marketing sites to complex web portals, we build responsive, accessible, and lightning-fast web experiences using the modern React ecosystem — optimized for search engines and conversions.",
-    features: [
-      "React & Next.js applications",
-      "Server-side rendering & SEO",
-      "Progressive web apps",
-      "CMS integration",
-      "Performance optimization",
-      "Accessibility compliance",
-    ],
-    outcomes: [
-      "Higher search rankings",
-      "Better conversion rates",
-      "Sub-second page loads",
-    ],
-  },
-  {
-    slug: "mobile-app-development",
-    icon: "Smartphone",
-    title: "Mobile App Development",
-    short:
-      "Cross-platform iOS & Android apps with native performance, built with React Native.",
-    long: "One codebase, two platforms. We ship polished mobile apps with offline support, push notifications, and smooth animations — released to both app stores in a fraction of the time of separate native builds.",
-    features: [
-      "React Native for iOS & Android",
-      "Offline-first data sync",
-      "Push notifications",
-      "App store publishing",
-      "Biometric authentication",
-      "Crash & analytics monitoring",
-    ],
-    outcomes: [
-      "One codebase, both platforms",
-      "Faster releases",
-      "Native-feeling UX",
-    ],
-  },
-  {
-    slug: "ai-solutions",
-    icon: "Brain",
-    title: "AI Solutions",
-    short:
-      "AI-powered features and automation — chatbots, document intelligence, and predictive insights.",
-    long: "We integrate large language models and machine learning into real business workflows: intelligent assistants, document processing, recommendation systems, and analytics that turn your data into decisions.",
-    features: [
-      "LLM-powered assistants & chatbots",
-      "Document extraction & summarization",
-      "Semantic search & RAG pipelines",
-      "Predictive analytics",
-      "AI workflow automation",
-      "Model evaluation & guardrails",
-    ],
-    outcomes: [
-      "Hours of manual work automated",
-      "Faster customer response times",
-      "Smarter decisions from your data",
-    ],
-  },
-  {
-    slug: "hrms-development",
-    icon: "Users",
-    title: "HRMS Development",
-    short:
-      "Complete HR management systems — attendance, leave, payroll, and performance in one place.",
-    long: "From attendance tracking with geolocation to automated payroll and salary slips, we build HRMS platforms that remove spreadsheets from HR and give leadership real-time visibility into their workforce.",
-    features: [
-      "Attendance & geolocation tracking",
-      "Leave management workflows",
-      "Payroll & salary slip automation",
-      "Employee self-service portal",
-      "Reports & compliance exports",
-      "Multi-company support",
-    ],
-    outcomes: [
-      "Payroll processed in minutes",
-      "Zero spreadsheet HR",
-      "Happier, self-served employees",
-    ],
-  },
-  {
-    slug: "erp-development",
-    icon: "Boxes",
-    title: "ERP Development",
-    short:
-      "Unified ERP systems connecting inventory, finance, projects, and operations.",
-    long: "We build modular ERP platforms that bring every department onto a single source of truth — inventory, procurement, finance, projects, and reporting — customized to how your business actually runs.",
-    features: [
-      "Inventory & procurement modules",
-      "Finance & invoicing",
-      "Project & resource planning",
-      "Approval workflows",
-      "Custom reporting engine",
-      "Role-based dashboards",
-    ],
-    outcomes: [
-      "One source of truth",
-      "Faster month-end closing",
-      "Visibility across departments",
-    ],
-  },
-  {
-    slug: "cloud-applications",
-    icon: "Cloud",
-    title: "Cloud Applications",
-    short:
-      "Cloud-native applications on AWS and Azure — resilient, secure, and cost-efficient.",
-    long: "We architect and deploy cloud-native systems with automated CI/CD, containerization, monitoring, and autoscaling — so your software stays fast and available while your cloud bill stays predictable.",
-    features: [
-      "AWS & Azure architecture",
-      "Docker & container orchestration",
-      "CI/CD pipelines",
-      "Auto-scaling & load balancing",
-      "Monitoring & alerting",
-      "Cost optimization",
-    ],
-    outcomes: [
-      "99.9%+ uptime targets",
-      "Deploys in minutes, not days",
-      "Lower cloud spend",
-    ],
-  },
-  {
-    slug: "ui-ux-design",
-    icon: "PenTool",
-    title: "UI/UX Design",
-    short:
-      "Interfaces users love — research-driven design systems, prototypes, and pixel-perfect UI.",
-    long: "Design is where trust begins. We run user research, map journeys, prototype rapidly, and deliver polished design systems that make your product intuitive on day one and consistent as it grows.",
-    features: [
-      "User research & journey mapping",
-      "Wireframes & interactive prototypes",
-      "Design systems & component libraries",
-      "Responsive & mobile-first layouts",
-      "Usability testing",
-      "Brand & visual identity",
-    ],
-    outcomes: [
-      "Lower user drop-off",
-      "Consistent product experience",
-      "Faster developer handoff",
-    ],
-  },
-  {
-    slug: "api-development",
-    icon: "Braces",
-    title: "API Development",
-    short:
-      "Robust, well-documented REST and GraphQL APIs that power your entire ecosystem.",
-    long: "APIs are the backbone of modern software. We design versioned, secure, and thoroughly documented APIs with authentication, rate limiting, and monitoring built in — ready for your web, mobile, and partner integrations.",
-    features: [
-      "REST & GraphQL design",
-      "Authentication & authorization",
-      "Rate limiting & caching",
-      "OpenAPI documentation",
-      "Webhook systems",
-      "Versioning & backwards compatibility",
-    ],
-    outcomes: [
-      "One backend, every client",
-      "Easy partner integrations",
-      "Self-serve developer docs",
-    ],
-  },
-  {
-    slug: "automation-solutions",
-    icon: "Workflow",
-    title: "Automation Solutions",
-    short:
-      "Business process automation that eliminates repetitive work and human error.",
-    long: "We identify the repetitive tasks draining your team's time — data entry, report generation, approvals, notifications — and automate them with reliable, monitored workflows that just run.",
-    features: [
-      "Workflow & approval automation",
-      "Scheduled reports & alerts",
-      "Data pipeline automation",
-      "Email & notification systems",
-      "Integration between tools",
-      "Audit trails & logging",
-    ],
-    outcomes: [
-      "Hours saved every week",
-      "Fewer manual errors",
-      "Processes that never sleep",
-    ],
-  },
-  {
-    slug: "maintenance-support",
-    icon: "LifeBuoy",
-    title: "Maintenance & Support",
-    short:
-      "Ongoing care for your software — updates, monitoring, fixes, and improvements.",
-    long: "Software is never finished. Our support plans keep your systems secure, updated, and improving — with proactive monitoring, fast incident response, and a roadmap of continuous enhancements.",
-    features: [
-      "Proactive monitoring & alerts",
-      "Security patches & updates",
-      "Bug fixes with SLAs",
-      "Performance tuning",
-      "Feature enhancements",
-      "Dedicated support channel",
-    ],
-    outcomes: [
-      "Peace of mind",
-      "Issues fixed before users notice",
-      "Software that keeps improving",
-    ],
-  },
-];
-
-const ACTIVE_SERVICES = [
-  "saas-product-development",
-  "mobile-app-development",
-  "hrms-development",
-  "erp-development",
-];
-
-export const services: Service[] = ACTIVE_SERVICES.flatMap((slug) => {
-  const service = allServices.find((s) => s.slug === slug);
-  return service ? [service] : [];
-});
-
 export type Product = {
   slug: string;
   name: string;
@@ -382,6 +103,122 @@ export const products: Product[] = [
       { title: "Materials", desc: "Request, approve, and track site materials." },
       { title: "Workforce", desc: "Assign teams and track daily manpower." },
       { title: "Billing", desc: "Stage-wise invoicing tied to progress." },
+    ],
+  },
+];
+
+// The four service divisions — Spereon's core offering. Each has its own page
+// at /services/<slug>.
+export type Division = {
+  slug: string;
+  number: string;
+  icon: "Megaphone" | "CodeXml" | "Layers" | "ChartColumn";
+  title: string;
+  /** Optional headline used on the card and division page instead of the title. */
+  heading?: string;
+  description: string;
+  services: string[];
+  /** A specialised service to call out prominently (must also be in `services`). */
+  specialty?: string;
+  cta: string;
+};
+
+export const divisions: Division[] = [
+  {
+    slug: "digital-marketing",
+    number: "01",
+    icon: "Megaphone",
+    title: "Digital Marketing",
+    heading: "Make Your Brand Stand Out.",
+    description:
+      "We help businesses build their online presence, reach the right audience, and turn digital engagement into meaningful business growth.",
+    services: [
+      "Social Media Marketing",
+      "Performance Marketing",
+      "SEO & Content Strategy",
+      "Banquet & Hospitality Marketing",
+    ],
+    specialty: "Banquet & Hospitality Marketing",
+    cta: "Explore Digital Marketing",
+  },
+  {
+    slug: "software-development",
+    number: "02",
+    icon: "CodeXml",
+    title: "Software Development",
+    heading: "Technology Built to Simplify Business.",
+    description:
+      "We build practical software products designed to simplify business operations, improve efficiency and solve everyday business challenges.",
+    // Only categories our own products cover (StaffTrack, GlamPower).
+    // Spereon builds its own products — it does not take on custom,
+    // client-specific development work.
+    services: [
+      "Business Management Software",
+      "HRMS & Workforce Management",
+      "Industry-Specific Software Products",
+    ],
+    cta: "Explore Our Software",
+  },
+  {
+    slug: "saas-subscriptions",
+    number: "03",
+    icon: "Layers",
+    title: "SaaS Subscriptions",
+    description:
+      "Access powerful business tools without the complexity of building everything from scratch. Ready-to-use solutions designed to simplify business operations.",
+    services: [
+      "HRMS Solutions",
+      "Business Management Systems",
+      "Subscription-based Software",
+      "Cloud Applications",
+    ],
+    cta: "Explore Products",
+  },
+  {
+    slug: "market-research",
+    number: "04",
+    icon: "ChartColumn",
+    title: "Market Research",
+    description:
+      "Make smarter business decisions with research-driven insights into your market, competitors, and customers.",
+    services: [
+      "Competitor Analysis",
+      "Market Analysis",
+      "Customer Research",
+      "Business Intelligence",
+    ],
+    cta: "Explore Research",
+  },
+];
+
+// Products showcased inside the Software Development division. Screenshots and
+// accent colours come from the matching entry in `products` (by slug).
+export const featuredProducts = [
+  {
+    slug: "stafftrack-hrms",
+    name: "StaffTrack",
+    category: "HRMS / Workforce Management",
+    description:
+      "Workforce and employee management solution.",
+    features: [
+      "GPS-based attendance",
+      "Selfie-based check-in",
+      "Employee management",
+      "Attendance tracking",
+      "Workforce monitoring",
+    ],
+  },
+  {
+    slug: "parlour-management-system",
+    name: "GlamPower",
+    category: "Salon Management Software",
+    description:
+      "Salon management solution.",
+    features: [
+      "Appointment management",
+      "Customer management",
+      "Billing and expenses",
+      "Business management",
     ],
   },
 ];
