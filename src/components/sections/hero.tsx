@@ -55,7 +55,7 @@ export function Hero() {
           className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm font-medium text-secondary dark:text-accent"
         >
           <Sparkles size={15} />
-           · Mobile Apps 
+          Marketing · Software · SaaS · Research
         </motion.div>
 
         <h1 className="font-display max-w-4xl text-4xl font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl">
@@ -105,7 +105,7 @@ export function Hero() {
             </Link>
           </motion.div>
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={spring}>
-            <Link href="/services" className="btn-secondary w-full text-base sm:w-auto">
+            <Link href="/#services" className="btn-secondary w-full text-base sm:w-auto">
               Explore Solutions
             </Link>
           </motion.div>
@@ -120,10 +120,6 @@ export function Hero() {
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-success" /> Free
             consultation
-          </span>
-          <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-success" /> Transparent,
-            milestone-based pricing
           </span>
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-success" /> Support after

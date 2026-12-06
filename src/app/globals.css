@@ -48,6 +48,8 @@ body.splash-pending .site-content {
 
 html {
   scroll-behavior: smooth;
+  /* keep anchor targets clear of the sticky navbar */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -172,6 +174,91 @@ body {
   box-shadow: 0 4px 8px rgba(15, 23, 42, 0.04), 0 24px 48px -20px rgba(17, 34, 80, 0.25);
 }
 
+/* ---- Service division & product cards (existing palette tokens only) ---- */
+
+.eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.dark .eyebrow-rule {
+  color: var(--color-accent);
+}
+
+.eyebrow-rule::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, #000 35%, transparent 80%);
+}
+
+/* Same surface language as .card-surface / .card-hover, slightly larger radius */
+.tech-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+  transition:
+    transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.tech-card:hover,
+.tech-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(79, 127, 255, 0.45);
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.04), 0 24px 48px -20px rgba(17, 34, 80, 0.25);
+}
+
+.tech-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.tech-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: rgba(79, 127, 255, 0.1);
+  color: var(--color-accent);
+  transition: color 300ms ease, background 300ms ease;
+}
+
+.tech-card:hover .tech-icon,
+.tech-card:focus-visible .tech-icon {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+  color: #ffffff;
+}
+
+.tech-arrow {
+  transition: transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.tech-card:hover .tech-arrow,
+.tech-card:focus-visible .tech-arrow,
+.tech-link:hover .tech-arrow,
+.tech-link:focus-visible .tech-arrow {
+  transform: translateX(5px);
+}
+
 /* ---- Floating gradient blobs ---- */
 
 @keyframes blob-float {
@@ -251,5 +338,14 @@ body {
   .btn-primary::after {
     transition: none;
     transform: translateX(-130%);
+  }
+  .tech-card,
+  .tech-arrow,
+  .dm-visual * {
+    transition: none;
+  }
+  .tech-card:hover,
+  .tech-card:focus-visible {
+    transform: none;
   }
 }

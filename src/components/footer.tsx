@@ -11,7 +11,7 @@ import {
   TwitterIcon,
 } from "@/components/social-icons";
 import { Logo } from "@/components/logo";
-import { services, products, siteConfig } from "@/lib/data";
+import { divisions, products, siteConfig } from "@/lib/data";
 
 const companyLinks = [
   { href: "/about", label: "About Us" },
@@ -30,7 +30,6 @@ const fadeUp = {
 };
 
 const resourceLinks = [
-  { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Insights" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms & Conditions" },
@@ -67,9 +66,9 @@ export function Footer() {
           <motion.div variants={fadeUp}>
             <Logo variant="light" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              We design and build scalable SaaS platforms, mobile
-              applications, and ERP & HRMS systems for businesses of all
-              sizes.
+              Digital marketing, software development, SaaS products and
+              market research — technology, strategy, and creativity for
+              growing businesses.
             </p>
             <div className="mt-6 space-y-3 text-sm">
               <a
@@ -115,13 +114,13 @@ export function Footer() {
                 What we offer
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm">
-                {services.slice(0, 7).map((s) => (
-                  <li key={s.slug}>
+                {divisions.map((d) => (
+                  <li key={d.slug}>
                     <Link
-                      href={`/services/${s.slug}`}
+                      href={`/services/${d.slug}`}
                       className="text-slate-400 transition-colors hover:text-accent"
                     >
-                      {s.title}
+                      {d.title}
                     </Link>
                   </li>
                 ))}

@@ -9,7 +9,7 @@ import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
-  // { href: "/services", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/blog", label: "Blog" },
   // { href: "/careers", label: "Careers" }, // re-enable when hiring opens

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     "Access secure, scalable business applications on a monthly subscription.",
   keywords: [
     "SaaS development",
-    "custom software development",
+    "business management software",
     "mobile app development",
     "HRMS software",
     "ERP systems",
@@ -38,14 +38,14 @@ export const metadata: Metadata = {
     siteName: "Spereon.codes",
     title: "Spereon.codes — Software That Grows With Your Business",
     description:
-      "Scalable SaaS platforms, mobile apps, ERP, HRMS, and custom software for businesses of all sizes.",
+      "Business software products, SaaS subscriptions, digital marketing and market research for growing businesses.",
     url: "https://spereon.codes",
   },
   twitter: {
     card: "summary_large_image",
     title: "Spereon.codes — Software That Grows With Your Business",
     description:
-      "Scalable SaaS platforms, mobile apps, ERP, HRMS, and custom software for businesses of all sizes.",
+      "Business software products, SaaS subscriptions, digital marketing and market research for growing businesses.",
   },
 };
 
