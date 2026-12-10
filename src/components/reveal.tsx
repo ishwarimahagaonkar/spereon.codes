@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { DUR, EASE, REVEAL_Y } from "@/lib/motion";
 
 type RevealProps = {
   children: React.ReactNode;
@@ -9,13 +10,15 @@ type RevealProps = {
   y?: number;
 };
 
-export function Reveal({ children, delay = 0, className, y = 28 }: RevealProps) {
+const viewport = { once: true, margin: "-60px" } as const;
+
+export function Reveal({ children, delay = 0, className, y = REVEAL_Y }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      viewport={viewport}
+      transition={{ duration: DUR.reveal, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -38,8 +41,8 @@ export function RevealX({
     <motion.div
       initial={{ opacity: 0, x }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      viewport={viewport}
+      transition={{ duration: DUR.reveal, delay, ease: EASE }}
       className={className}
     >
       {children}
@@ -58,7 +61,7 @@ export function Stagger({
     <motion.div
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={viewport}
       variants={{
         hidden: {},
         show: { transition: { staggerChildren: 0.08 } },
@@ -80,11 +83,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 24 },
+        hidden: { opacity: 0, y: REVEAL_Y },
         show: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] },
+          transition: { duration: DUR.reveal, ease: EASE },
         },
       }}
       className={className}
