@@ -6,41 +6,29 @@ type LogoProps = {
   variant?: "default" | "light";
 };
 
+/** The S mark plus the lowercase "spereon.codes" wordmark from the brand files. */
 export function Logo({ className = "", variant = "default" }: LogoProps) {
-  const textColor =
-    variant === "light" ? "text-white" : "text-foreground";
-
-  const accentColor =
-    variant === "light" ? "text-white/80" : "text-accent";
+  const light = variant === "light";
 
   return (
     <Link
       href="/"
-      className={`group inline-flex items-center gap-3 ${className}`}
+      className={`focus-ring inline-flex items-center gap-2 rounded-full ${className}`}
       aria-label="Spereon.codes home"
     >
-      <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-accent">
-      <Image
-        src="/brand/logo-spereon-dark.jpeg"
-        alt="Spereon.codes"
-        width={44}
-        height={44}
-        className="h-full w-full object-cover"
-      />
-    </div>
-      
-      <div className="flex flex-col leading-none">
-        <span
-          className={`font-display text-2xl font-bold ${textColor}`}
-        >
-          Spereon
-        </span>
-        <span
-          className={`text-sm font-semibold #112250 ${accentColor}`}
-        >
-          .codes
-        </span>
-      </div>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-navy">
+        <Image
+          src="/brand/logo-spereon-dark.jpeg"
+          alt=""
+          width={40}
+          height={40}
+          className="h-full w-full object-cover"
+        />
+      </span>
+      <span className={`heading-6 ${light ? "text-white" : "text-ink"}`}>
+        spereon
+        <span className={light ? "text-white/70" : "text-cobalt"}>.codes</span>
+      </span>
     </Link>
   );
 }

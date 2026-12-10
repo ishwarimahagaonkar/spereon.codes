@@ -1,51 +1,50 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { SplashScreenLoader } from "@/components/splash-screen-loader";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://spereon.codes"),
   title: {
-    default: "Spereon.codes — Software That Grows With Your Business",
-    template: "%s | Spereon.codes",
+    default: "Digital marketing for growing businesses | Spereon",
+    template: "%s | Spereon",
   },
   description:
-    "Access secure, scalable business applications on a monthly subscription.",
+    "Spereon plans, creates and runs digital marketing: social media, reels, paid ads, local SEO and content, plus specialist marketing for banquet and wedding venues.",
   keywords: [
-    "SaaS development",
-    "business management software",
-    "mobile app development",
+    "digital marketing agency Pune",
+    "social media marketing",
+    "performance marketing",
+    "local SEO",
+    "Google Business Profile optimisation",
+    "banquet hall marketing",
+    "wedding venue marketing",
     "HRMS software",
-    "ERP systems",
   ],
   openGraph: {
     type: "website",
-    siteName: "Spereon.codes",
-    title: "Spereon.codes — Software That Grows With Your Business",
+    siteName: "Spereon",
+    title: "Digital marketing for growing businesses | Spereon",
     description:
-      "Business software products, SaaS subscriptions, digital marketing and market research for growing businesses.",
+      "Social media, reels, paid ads, local SEO and content that bring you more enquiries, plus specialist marketing for banquet and wedding venues.",
     url: "https://spereon.codes",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Spereon.codes — Software That Grows With Your Business",
+    title: "Digital marketing for growing businesses | Spereon",
     description:
-      "Business software products, SaaS subscriptions, digital marketing and market research for growing businesses.",
+      "Social media, reels, paid ads, local SEO and content that bring you more enquiries, plus specialist marketing for banquet and wedding venues.",
   },
 };
 
@@ -59,16 +58,21 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${poppins.variable} h-full antialiased`}
     >
       <body className="splash-pending flex min-h-full flex-col">
+        <a href="#main" className="skip-link button-sm">
+          Skip to content
+        </a>
         <noscript>
           <style>{`body.splash-pending{background:inherit;overflow:auto}body.splash-pending .site-content,.site-content{visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important}`}</style>
         </noscript>
         <ThemeProvider>
           <SplashScreenLoader>
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+              {children}
+            </main>
             <Footer />
           </SplashScreenLoader>
         </ThemeProvider>

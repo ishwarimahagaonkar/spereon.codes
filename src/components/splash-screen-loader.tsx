@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { SplashScreen } from "@/components/splash-screen";
+import { SITE_REVEALED_EVENT } from "@/lib/motion";
 
 type SplashScreenLoaderProps = {
   children: React.ReactNode;
@@ -15,16 +16,18 @@ export function SplashScreenLoader({ children }: SplashScreenLoaderProps) {
 
   const revealSite = useCallback(() => {
     document.body.classList.remove("splash-pending");
+    document.documentElement.dataset.revealed = "1";
+    window.dispatchEvent(new Event(SITE_REVEALED_EVENT));
     setIsRevealed(true);
   }, []);
 
   return (
     <>
       <div
-        className={`site-content flex min-h-full flex-1 flex-col transition-[opacity,transform] duration-700 ease-out ${
-          isRevealed
-            ? "translate-y-0 opacity-100"
-            : "pointer-events-none translate-y-2 opacity-0"
+        // No transform once revealed: a lingering translate would become the
+        // containing block for the fixed mobile menu.
+        className={`site-content flex min-h-full flex-1 flex-col transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          isRevealed ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
         {children}

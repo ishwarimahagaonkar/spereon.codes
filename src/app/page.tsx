@@ -1,29 +1,28 @@
 import { Hero } from "@/components/sections/hero";
-// Sections kept for later — re-enable by uncommenting the import + JSX below.
-// import { TrustedBy } from "@/components/sections/trusted-by";
-// import { WhyChoose } from "@/components/sections/why-choose";
-// import { Process } from "@/components/sections/process";
-// import { TechStack } from "@/components/sections/tech-stack";
-// import { Testimonials } from "@/components/sections/testimonials";
-// import { Faq } from "@/components/sections/faq";
-import { Divisions } from "@/components/sections/divisions";
-import { Stats } from "@/components/sections/stats";
+import { FourForces } from "@/components/sections/four-forces";
+import { ServicesBoard } from "@/components/sections/services-board";
+import { TaglineReveal } from "@/components/tagline-reveal";
+import { HowItWorks } from "@/components/sections/how-it-works";
+import { AlsoFrom } from "@/components/sections/also-from";
+import { Proof } from "@/components/sections/proof";
+import { Faq } from "@/components/sections/faq";
 import { Cta } from "@/components/sections/cta";
+import { homeTagline } from "@/lib/marketing";
 
-// Featured products now live inside the Software Development division
-// (/services/software-development), so they are not repeated here.
+// Digital marketing first (design doc 7.2). The earlier sections (Divisions,
+// Stats, TrustedBy, WhyChoose, Process, TechStack, Testimonials) remain in
+// src/components/sections; Divisions and Stats are still used on other pages.
 export default function Home() {
   return (
     <>
       <Hero />
-      <Divisions />
-      {/* <TrustedBy /> */}
-      {/* <WhyChoose /> */}
-      {/* <Process /> */}
-      {/* <TechStack /> */}
-      <Stats />
-      {/* <Testimonials /> */}
-      {/* <Faq /> */}
+      <FourForces />
+      <ServicesBoard />
+      <TaglineReveal text={homeTagline} />
+      <HowItWorks />
+      <AlsoFrom />
+      <Proof />
+      <Faq />
       <Cta />
     </>
   );
